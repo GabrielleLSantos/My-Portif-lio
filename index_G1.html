@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoramento G1 | Dashboard Automatizado</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0f1016;
+      --card: #181a24;
+      --card-2: #13151e;
+      --border: #272a3a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #d946ef;
+      --accent-soft: rgba(217, 70, 239, 0.16);
+      --pos: #22c55e;
+      --neu: #6366f1;
+      --neg: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-group h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .title-group p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .update-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-update {
+      background: var(--accent-soft);
+      color: #f5d0fe;
+      border: 1px solid rgba(217, 70, 239, 0.45);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .btn-refresh {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-refresh:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 8px;
+      color: #fff;
+    }
+
+    .kpi-sub {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    .filters-card {
+      margin-bottom: 22px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    select, input[type="text"] {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+      width: 100%;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+
+    .feed-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .feed-count {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .news-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .news-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .news-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .news-thumb {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #251738, #141827);
+      display: block;
+    }
+
+    .news-thumb-fallback {
+      width: 100%;
+      height: 170px;
+      background: linear-gradient(135deg, #2a173d, #151929);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e9d5ff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .news-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tag-editoria {
+      background: var(--accent-soft);
+      color: #f5d0fe;
+      border: 1px solid rgba(217, 70, 239, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+
+    .news-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text);
+    }
+
+    .news-link {
+      color: #f0abfc;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .news-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>Monitoramento de Notícias — G1</h1>
+        <p id="pythonUpdateSubtitle">Atualização automática via Python (RSS) + Dashboard HTML</p>
+      </div>
+
+      <div class="update-bar">
+        <div class="badge-update" id="lastUpdateBadge">Última coleta: aguardando...</div>
+        <button class="btn-refresh" id="btnAtualizar" type="button">Atualizar agora</button>
+      </div>
+    </header>
+
+    <!-- Cards no topo -->
+    <section class="kpis">
+      <div class="card">
+        <div class="kpi-label">Notícias Coletadas (Últimas 24h)</div>
+        <div class="kpi-value" id="kpiTotal24h">-</div>
+        <div class="kpi-sub">Volume filtrado na janela de 24 horas</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-label">Editoria Mais Quente do Dia</div>
+        <div class="kpi-value" id="kpiEditoriaQuente">-</div>
+        <div class="kpi-sub">Maior volume de publicações hoje</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-label">Palavra-Chave em Destaque</div>
+        <div class="kpi-value" id="kpiPalavraDestaque">-</div>
+        <div class="kpi-sub">Termo mais recorrente nas manchetes</div>
+      </div>
+    </section>
+
+    <!-- Filtros de comando -->
+    <section class="card filters-card">
+      <div class="filters-grid">
+        <div class="field">
+          <label for="filtroEditoria">Editoria</label>
+          <select id="filtroEditoria">
+            <option value="Todas">Todas as editorias</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filtroPeriodo">Período</label>
+          <select id="filtroPeriodo">
+            <option value="24h">Últimas 24 horas</option>
+            <option value="12h">Últimas 12 horas</option>
+            <option value="6h">Últimas 6 horas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filtroBusca">Buscar por palavra-chave</label>
+          <input id="filtroBusca" type="text" placeholder="Ex.: economia, eleição, saúde..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- Gráficos -->
+    <section class="charts-grid">
+      <div class="card">
+        <h2>Manchetes por Categoria</h2>
+        <canvas id="graficoCategorias" height="160"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Análise de Sentimento / Tom dos Títulos</h2>
+        <canvas id="graficoSentimento" height="160"></canvas>
+      </div>
+    </section>
+
+    <!-- Feed de manchetes clicáveis com imagem -->
+    <section>
+      <div class="feed-section-header">
+        <h2>Manchetes do G1</h2>
+        <span class="feed-count" id="contadorManchetes">0 manchetes exibidas</span>
+      </div>
+
+      <div class="news-cards-grid" id="feedManchetes"></div>
+    </section>
+  </div>
+
+  <script src="dados_g1.js"></script>
+  <script>
+    let chartCategorias = null;
+    let chartSentimento = null;
+
+    function parseDataIso(isoStr) {
+      // Formato esperado: "YYYY-MM-DD HH:MM"
+      const [dataParte, horaParte] = isoStr.split(" ");
+      const [ano, mes, dia] = dataParte.split("-").map(Number);
+      const [hora, minuto] = horaParte.split(":").map(Number);
+      return new Date(ano, mes - 1, dia, hora, minuto);
+    }
+
+    function renderizarDashboard() {
+      if (typeof DADOS_G1 === "undefined") {
+        document.getElementById("feedManchetes").innerHTML =
+          `<div class="empty-state">Execute o script <strong>atualizar_dados.py</strong> para gerar o ficheiro <strong>dados_g1.js</strong>.</div>`;
+        return;
+      }
+
+      document.getElementById("pythonUpdateSubtitle").textContent =
+        `Atualizado pelo Python em: ${DADOS_G1.ultima_atualizacao_python}`;
+      document.getElementById("lastUpdateBadge").textContent =
+        `Última coleta: ${DADOS_G1.ultima_atualizacao_python}`;
+
+      document.getElementById("kpiTotal24h").textContent = DADOS_G1.total_24h;
+      document.getElementById("kpiEditoriaQuente").textContent = DADOS_G1.editoria_mais_quente;
+      document.getElementById("kpiPalavraDestaque").textContent = DADOS_G1.palavra_destaque;
+
+      // Popula select de editorias sem duplicar opções
+      const selectEditoria = document.getElementById("filtroEditoria");
+      const valorAtualEditoria = selectEditoria.value || "Todas";
+      selectEditoria.innerHTML = `<option value="Todas">Todas as editorias</option>`;
+      Object.keys(DADOS_G1.por_categoria).forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        selectEditoria.appendChild(opt);
+      });
+      selectEditoria.value = valorAtualEditoria;
+
+      atualizarGraficos();
+      aplicarFiltros();
+    }
+
+    function atualizarGraficos() {
+      const categorias = Object.keys(DADOS_G1.por_categoria);
+      const valoresCategorias = Object.values(DADOS_G1.por_categoria);
+
+      if (chartCategorias) chartCategorias.destroy();
+      chartCategorias = new Chart(document.getElementById("graficoCategorias"), {
+        type: "bar",
+        data: {
+          labels: categorias,
+          datasets: [{
+            label: "Manchetes",
+            data: valoresCategorias,
+            backgroundColor: [
+              "#d946ef", "#a855f7", "#6366f1", "#ec4899",
+              "#3b82f6", "#8b5cf6", "#f43f5e", "#14b8a6"
+            ],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: { ticks: { color: "#cbd5e1" }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: "#cbd5e1" }, grid: { color: "#272a3a" } }
+          }
+        }
+      });
+
+      const s = DADOS_G1.sentimentos || { Positivo: 0, Neutro: 0, Negativo: 0 };
+      if (chartSentimento) chartSentimento.destroy();
+      chartSentimento = new Chart(document.getElementById("graficoSentimento"), {
+        type: "doughnut",
+        data: {
+          labels: ["Positivo", "Neutro", "Negativo"],
+          datasets: [{
+            data: [s.Positivo, s.Neutro, s.Negativo],
+            backgroundColor: ["#22c55e", "#6366f1", "#ef4444"],
+            borderColor: "#181a24",
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: "#e2e8f0", padding: 14 }
+            }
+          }
+        }
+      });
+    }
+
+    function aplicarFiltros() {
+      if (typeof DADOS_G1 === "undefined") return;
+
+      const editoriaSel = document.getElementById("filtroEditoria").value;
+      const periodoSel = document.getElementById("filtroPeriodo").value;
+      const termoBusca = document.getElementById("filtroBusca").value.trim().toLowerCase();
+
+      const horasLimite = periodoSel === "6h" ? 6 : periodoSel === "12h" ? 12 : 24;
+      const agoraRef = new Date();
+      const corteTemporal = new Date(agoraRef.getTime() - horasLimite * 60 * 60 * 1000);
+
+      const filtradas = DADOS_G1.manchetes.filter((item) => {
+        const bateEditoria = editoriaSel === "Todas" || item.editoria === editoriaSel;
+        const bateBusca = !termoBusca || item.titulo.toLowerCase().includes(termoBusca);
+
+        const dtItem = parseDataIso(item.data_iso);
+        // Mantém itens dentro da janela selecionada; se o relógio do feed estiver deslocado, filtra por período
+        const batePeriodo = dtItem >= corteTemporal || periodoSel === "24h";
+
+        return bateEditoria && bateBusca && batePeriodo;
+      });
+
+      const feedEl = document.getElementById("feedManchetes");
+      document.getElementById("contadorManchetes").textContent =
+        `${filtradas.length} ${filtradas.length === 1 ? "manchete exibida" : "manchetes exibidas"}`;
+
+      if (filtradas.length === 0) {
+        feedEl.innerHTML = `<div class="empty-state">Nenhuma manchete encontrada com os filtros selecionados.</div>`;
+        return;
+      }
+
+      feedEl.innerHTML = filtradas.map((n) => {
+        const blocoImagem = n.imagem
+          ? `<img class="news-thumb" src="${n.imagem}" alt="${n.titulo.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.outerHTML='<div class=\\'news-thumb-fallback\\'>G1 • ${n.editoria}</div>';" />`
+          : `<div class="news-thumb-fallback">G1 • ${n.editoria}</div>`;
+
+        return `
+          <article class="news-card">
+            ${blocoImagem}
+            <div class="news-body">
+              <div>
+                <div class="news-top-meta">
+                  <span class="tag-editoria">${n.editoria}</span>
+                  <span>${n.horario}</span>
+                </div>
+                <h3 class="news-title" style="margin-top: 10px;">${n.titulo}</h3>
+              </div>
+              <a class="news-link" href="${n.link}" target="_blank" rel="noopener noreferrer">
+                Ler matéria no G1 →
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("filtroEditoria").addEventListener("change", aplicarFiltros);
+    document.getElementById("filtroPeriodo").addEventListener("change", aplicarFiltros);
+    document.getElementById("filtroBusca").addEventListener("input", aplicarFiltros);
+
+    document.getElementById("btnAtualizar").addEventListener("click", () => {
+      // Recarrega a página para ler a versão mais recente de dados_g1.js
+      const urlSemCache = `${window.location.pathname}?v=${Date.now()}`;
+      window.location.href = urlSemCache;
+    });
+
+    renderizarDashboard();
+  </script>
+</body>
+</html>
