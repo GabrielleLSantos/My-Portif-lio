@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board Review Comercial 2026 — Apresentação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: rgba(17, 24, 39, 0.88);
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-amber: #f59e0b;
+      --accent-green: #34d399;
+      --accent-red: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #111c33 0%, var(--bg-main) 55%, #070a12 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 32px;
+      overflow-x: hidden;
+    }
+
+    .deck-container {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .slide-heading {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slide-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 7px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .slide { display: none; animation: slideFade 0.25s ease-out; flex: 1; }
+    .slide.active { display: flex; flex-direction: column; }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .kpi-val { font-size: 1.8rem; font-weight: 800; color: #ffffff; margin: 6px 0 4px 0; }
+    .kpi-ok { font-size: 0.82rem; font-weight: 600; color: var(--accent-green); }
+    .kpi-warn { font-size: 0.82rem; font-weight: 600; color: var(--accent-amber); }
+
+    .chart-box {
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 10px 12px;
+      flex: 1;
+      min-height: 410px;
+    }
+
+    .anim-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px 16px;
+      flex-wrap: wrap;
+    }
+
+    .month-badge { font-size: 0.92rem; font-weight: 700; color: var(--accent-blue); margin-left: auto; }
+
+    .insight-strip {
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; flex: 1; }
+    .pillar-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pillar-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 16px; }
+    .pillar-list { padding-left: 18px; color: #e2e8f0; font-size: 0.95rem; line-height: 1.75; }
+    .pillar-list li { margin-bottom: 12px; }
+
+    .footer-nav {
+      max-width: 1380px;
+      width: 100%;
+      margin: 18px auto 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .slide-tab {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slide-tab:hover { border-color: var(--accent-blue); color: #ffffff; }
+    .slide-tab.active-tab { background: rgba(56, 189, 248, 0.18); border-color: var(--accent-blue); color: #ffffff; }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillars-grid, .footer-nav { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-container">
+    <div class="topbar">
+      <h1 id="slideTitle" class="slide-heading">01 • Visão Geral &amp; Receita</h1>
+      <div class="topbar-right">
+        <span id="slidePill" class="slide-pill">SLIDE 1 DE 5</span>
+        <button class="nav-btn" onclick="prevSlide()">⬅ Anterior</button>
+        <button class="nav-btn" onclick="nextSlide()">Próximo ➡</button>
+        <button class="nav-btn" onclick="toggleFullscreen()">⛶ Tela Cheia</button>
+      </div>
+    </div>
+
+    <section id="slide-0" class="slide active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Receita Realizada</div>
+          <div class="kpi-val">R$ 42,3M</div>
+          <div class="kpi-ok">▲ 208% da meta (R$ 20,3M)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Margem Bruta</div>
+          <div class="kpi-val">70,3%</div>
+          <div class="kpi-warn">-1,7 p.p. vs target (72%)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Taxa de Conversão</div>
+          <div class="kpi-val">74,0%</div>
+          <div class="kpi-ok">Negócios ganhos (Jan–Nov)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ciclo Médio</div>
+          <div class="kpi-val">40 dias</div>
+          <div class="kpi-warn">+2,4d vs SLA (38d)</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div id="chartReceitaMeta" style="width:100%;height:420px;"></div>
+      </div>
+    </section>
+
+    <section id="slide-1" class="slide">
+      <div class="anim-toolbar">
+        <button class="nav-btn" id="playBtn" onclick="togglePlay()">▶ Play</button>
+        <button class="nav-btn" onclick="resetAnim()">↺ Reiniciar</button>
+        <span id="monthLabel" class="month-badge">Mês: Jan (Receita Acumulada 2026)</span>
+      </div>
+      <div class="chart-box">
+        <div id="chartAnimRegiao" style="width:100%;height:490px;"></div>
+      </div>
+    </section>
+
+    <section id="slide-2" class="slide">
+      <div class="chart-box">
+        <div id="chartMargemDesconto" style="width:100%;height:450px;"></div>
+      </div>
+      <div class="insight-strip">
+        <strong>Leitura rápida:</strong> Produtos de <strong>Software SaaS e Segurança</strong> ficam acima da meta de 72% de margem com descontos baixos (~8%). Já <strong>Serviços</strong> (Consultoria e Treinamento) têm margem menor (~41% a 46%) e descontos médios altos (~16,5%).
+      </div>
+    </section>
+
+    <section id="slide-3" class="slide">
+      <div class="chart-box">
+        <div id="chartCanais" style="width:100%;height:500px;"></div>
+      </div>
+    </section>
+
+    <section id="slide-4" class="slide">
+      <div class="pillars-grid">
+        <div class="pillar-box" style="border-top: 4px solid #10b981;">
+          <div class="pillar-title" style="color: #34d399;">🏆 PARA CELEBRAR</div>
+          <ul class="pillar-list">
+            <li><strong>Meta superada:</strong> R$ 42,3M realizados (+108% acima do planejado).</li>
+            <li><strong>Upsell veloz:</strong> Expansão fecha em <strong>18,8 dias</strong> (metade da média).</li>
+            <li><strong>Core rentável:</strong> SaaS e Segurança operam entre <strong>73% e 78%</strong> de margem.</li>
+          </ul>
+        </div>
+        <div class="pillar-box" style="border-top: 4px solid #ef4444;">
+          <div class="pillar-title" style="color: #f87171;">🚨 PONTOS DE ATENÇÃO</div>
+          <ul class="pillar-list">
+            <li><strong>Margem em Serviços:</strong> Caiu para <strong>40,6%</strong> devido a descontos médios de 16,5%.</li>
+            <li><strong>Norte e Nordeste:</strong> Descontos acima de 15% pressionam a margem global (70,3%).</li>
+            <li><strong>Spillover:</strong> 25% do pipeline de Novembro segue aberto.</li>
+          </ul>
+        </div>
+        <div class="pillar-box" style="border-top: 4px solid #f59e0b;">
+          <div class="pillar-title" style="color: #fbbf24;">🚀 PLANO DE MELHORIA</div>
+          <ul class="pillar-list">
+            <li><strong>Acelerar Outbound:</strong> Reduzir ciclo de <strong>59 dias</strong> com qualificação MEDDIC.</li>
+            <li><strong>Trava de Desconto:</strong> Exigir aprovação acima de 10% na linha de Serviços.</li>
+            <li><strong>Escalar Parceiros:</strong> Expandir co-selling no Sul e Centro-Oeste (ciclo de 34d).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer-nav">
+    <button class="slide-tab active-tab" onclick="goToSlide(0)">Visão Geral &amp; Receita</button>
+    <button class="slide-tab" onclick="goToSlide(1)">Corrida Animada por Região</button>
+    <button class="slide-tab" onclick="goToSlide(2)">Margem &amp; Descontos</button>
+    <button class="slide-tab" onclick="goToSlide(3)">Canais &amp; Velocidade</button>
+    <button class="slide-tab" onclick="goToSlide(4)">Celebrar, Atenção &amp; Melhoria</button>
+  </div>
+
+  <script>
+    const SLIDE_TITLES = [
+      "01 • Visão Geral & Receita",
+      "02 • Corrida Animada por Região",
+      "03 • Margem & Descontos",
+      "04 • Canais & Velocidade",
+      "05 • Celebrar, Atenção & Melhoria"
+    ];
+
+    const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov"];
+    const METAS_MENSAL = [1450000, 1500000, 1750000, 1650000, 1700000, 1900000, 1850000, 1950000, 2150000, 2100000, 2300000];
+    const REAL_MENSAL = [3180000, 3340000, 3590000, 3420000, 3680000, 3890000, 4120000, 4290000, 4680000, 4590000, 5138940];
+
+    const REGIOES = ["Norte", "Centro-Oeste", "Nordeste", "Sul", "Sudeste"];
+    const REG_CORES = {
+      "Norte": "#f472b6",
+      "Centro-Oeste": "#fbbf24",
+      "Nordeste": "#34d399",
+      "Sul": "#818cf8",
+      "Sudeste": "#38bdf8"
+    };
+    const ACUM_POR_MES = {
+      "Jan": [170000, 360000, 620000, 960000, 1700000],
+      "Fev": [340000, 740000, 1260000, 1940000, 3410000],
+      "Mar": [510000, 1120000, 1910000, 2930000, 5150000],
+      "Abr": [680000, 1490000, 2540000, 3910000, 6870000],
+      "Mai": [850000, 1870000, 3180000, 4900000, 8610000],
+      "Jun": [1030000, 2260000, 3840000, 5910000, 10390000],
+      "Jul": [1210000, 2660000, 4520000, 6960000, 12230000],
+      "Ago": [1390000, 3060000, 5210000, 8020000, 14100000],
+      "Set": [1580000, 3480000, 5920000, 9120000, 16040000],
+      "Out": [1750000, 3860000, 6570000, 10120000, 17800000],
+      "Nov": [1882945, 4128165, 6922325, 10661565, 18723940]
+    };
+
+    let currentSlide = 0;
+    let animIndex = 0;
+    let playTimer = null;
+    let chartsRendered = {};
+
+    const darkLayoutBase = {
+      template: "plotly_dark",
+      paper_bgcolor: "rgba(17,24,39,0.7)",
+      plot_bgcolor: "rgba(17,24,39,0.7)",
+      font: { family: "Inter, sans-serif", color: "#f1f5f9" }
+    };
+
+    function goToSlide(idx) {
+      stopPlay();
+      currentSlide = (idx + 5) % 5;
+      document.querySelectorAll(".slide").forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+      document.querySelectorAll(".slide-tab").forEach((btn, i) => btn.classList.toggle("active-tab", i === currentSlide));
+      document.getElementById("slideTitle").textContent = SLIDE_TITLES[currentSlide];
+      document.getElementById("slidePill").textContent = `SLIDE ${currentSlide + 1} DE 5`;
+      renderSlideChart(currentSlide);
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function renderSlideChart(idx) {
+      if (idx === 0 && !chartsRendered[0]) {
+        Plotly.newPlot("chartReceitaMeta", [
+          {
+            x: MESES, y: REAL_MENSAL, type: "bar", name: "Realizado", marker: { color: "#38bdf8" },
+            text: REAL_MENSAL.map(v => `R$ ${(v / 1e6).toFixed(2)}M`), textposition: "outside",
+            textfont: { size: 13, color: "#f8fafc" }
+          },
+          {
+            x: MESES, y: METAS_MENSAL, type: "scatter", mode: "lines+markers", name: "Meta Mensal",
+            line: { color: "#f59e0b", width: 3, dash: "dot" }, marker: { size: 9, color: "#f59e0b" }
+          }
+        ], {
+          ...darkLayoutBase, bargap: 0.35,
+          legend: { orientation: "h", yanchor: "bottom", y: 1.02, xanchor: "right", x: 1, font: { size: 13 } },
+          margin: { l: 25, r: 20, t: 45, b: 20 },
+          yaxis: { showgrid: true, gridcolor: "rgba(255,255,255,0.06)", tickprefix: "R$ ", range: [0, 5900000] },
+          xaxis: { showgrid: false, tickfont: { size: 13 } }
+        }, { responsive: true, displaylogo: false });
+        chartsRendered[0] = true;
+      }
+
+      if (idx === 1) {
+        drawAnimFrame(animIndex);
+        startPlay();
+      }
+
+      if (idx === 2 && !chartsRendered[2]) {
+        const produtos = [
+          "Consultoria Implantação", "Treinamento Executivo", "Segurança (CyberShield)",
+          "Analytics Pro BI", "CRM Connect 360", "Enterprise Cloud Suite"
+        ];
+        const margemVals = [40.6, 46.2, 72.6, 78.2, 79.1, 79.8];
+        const descontoVals = [16.8, 16.2, 8.4, 8.1, 8.3, 8.2];
+
+        Plotly.newPlot("chartMargemDesconto", [
+          {
+            y: produtos, x: margemVals, type: "bar", orientation: "h", name: "Margem Real (%)",
+            marker: { color: "#34d399" }, text: margemVals.map(v => `${v.toFixed(1)}%`),
+            textposition: "outside", textfont: { size: 13, color: "#f8fafc" }
+          },
+          {
+            y: produtos, x: descontoVals, type: "bar", orientation: "h", name: "Desconto Médio (%)",
+            marker: { color: "#f87171" }, text: descontoVals.map(v => `${v.toFixed(1)}%`),
+            textposition: "outside", textfont: { size: 13, color: "#fca5a5" }
+          }
+        ], {
+          ...darkLayoutBase, barmode: "group",
+          legend: { orientation: "h", yanchor: "bottom", y: 1.02, xanchor: "right", x: 1, font: { size: 13 } },
+          margin: { l: 170, r: 30, t: 45, b: 25 },
+          xaxis: { showgrid: true, gridcolor: "rgba(255,255,255,0.06)", title: "Percentual (%)", range: [0, 95], ticksuffix: "%" },
+          yaxis: { title: "", tickfont: { size: 13 } },
+          shapes: [{ type: "line", x0: 72, x1: 72, y0: -0.5, y1: 5.5, line: { color: "#fbbf24", width: 2, dash: "dash" } }],
+          annotations: [{ x: 72, y: 5.55, text: "Meta de Margem (72%)", showarrow: false, font: { color: "#fbbf24", size: 12 }, yanchor: "bottom" }]
+        }, { responsive: true, displaylogo: false });
+        chartsRendered[2] = true;
+      }
+
+      if (idx === 3 && !chartsRendered[3]) {
+        const canais = ["Expansão (Upsell)", "Parceiros / Canal", "Inbound Marketing", "Outbound Enterprise"];
+        const receitasCanal = [6778765, 7925815, 13602275, 14012085];
+        const ciclosCanal = [19, 34, 34, 59];
+
+        Plotly.newPlot("chartCanais", [{
+          y: canais, x: receitasCanal, type: "bar", orientation: "h",
+          marker: { color: ciclosCanal, colorscale: "Tealgrn", reversescale: true, colorbar: { title: "Ciclo (dias)" } },
+          text: receitasCanal.map((r, i) => `R$ ${(r / 1e6).toFixed(1)}M  (${ciclosCanal[i]} dias)`),
+          textposition: "outside", textfont: { size: 13, color: "#f8fafc" }
+        }], {
+          ...darkLayoutBase,
+          margin: { l: 180, r: 40, t: 30, b: 25 },
+          xaxis: { showgrid: true, gridcolor: "rgba(255,255,255,0.06)", title: "Receita Líquida (R$)", range: [0, 18000000] },
+          yaxis: { title: "", tickfont: { size: 14 } }
+        }, { responsive: true, displaylogo: false });
+        chartsRendered[3] = true;
+      }
+    }
+
+    function drawAnimFrame(mIdx) {
+      const mesNome = MESES[mIdx];
+      const vals = ACUM_POR_MES[mesNome];
+      document.getElementById("monthLabel").textContent = `Mês: ${mesNome} (Receita Acumulada 2026)`;
+
+      Plotly.react("chartAnimRegiao", [{
+        y: REGIOES, x: vals, type: "bar", orientation: "h",
+        marker: { color: REGIOES.map(r => REG_CORES[r]) },
+        text: vals.map(v => `R$ ${(v / 1e6).toFixed(2)}M`),
+        textposition: "outside", textfont: { size: 13, color: "#f8fafc" }
+      }], {
+        ...darkLayoutBase,
+        transition: { duration: 90, easing: "cubic-in-out" },
+        margin: { l: 130, r: 35, t: 25, b: 25 },
+        xaxis: { showgrid: true, gridcolor: "rgba(255,255,255,0.06)", title: "Receita Acumulada (R$)", range: [0, 22000000] },
+        yaxis: { title: "", tickfont: { size: 14 } }
+      }, { responsive: true, displaylogo: false });
+    }
+
+    function startPlay() {
+      stopPlay();
+      document.getElementById("playBtn").textContent = "⏸ Pausar";
+      playTimer = setInterval(() => {
+        if (animIndex >= MESES.length - 1) {
+          stopPlay();
+          return;
+        }
+        animIndex += 1;
+        drawAnimFrame(animIndex);
+      }, 140);
+    }
+
+    function togglePlay() {
+      if (playTimer) {
+        stopPlay();
+      } else {
+        if (animIndex >= MESES.length - 1) animIndex = 0;
+        startPlay();
+      }
+    }
+
+    function stopPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      const btn = document.getElementById("playBtn");
+      if (btn) btn.textContent = "▶ Play";
+    }
+
+    function resetAnim() {
+      animIndex = 0;
+      drawAnimFrame(0);
+      startPlay();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    renderSlideChart(0);
+  </script>
+</body>
+</html>

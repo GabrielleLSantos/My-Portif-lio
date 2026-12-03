@@ -51,7 +51,7 @@
       position: relative;
     }
 
-    /* Barra de progresso de leitura no topo da janela (mais roxo que azul) */
+    /* Barra de progresso de leitura no topo da janela */
     .scroll-progress-track {
       position: fixed;
       top: 0;
@@ -71,7 +71,7 @@
       transition: width 0.08s ease-out;
     }
 
-    /* Fundo tecnológico sutil (Grid + Luzes com predominância de Roxo Médio) */
+    /* Fundo tecnológico sutil */
     .bg-grid-pattern {
       position: fixed;
       inset: 0;
@@ -118,7 +118,6 @@
       left: 16%;
     }
 
-    /* Linha divisória meio transparente entre todos os tópicos/seções */
     .section-sep-line {
       width: 100%;
       height: 1px;
@@ -127,7 +126,7 @@
       margin: 0;
     }
 
-    /* Barra superior fixa no topo da página em UMA ÚNICA LINHA */
+    /* Barra superior */
     .topbar {
       width: 100%;
       background: rgba(7, 6, 13, 0.92);
@@ -272,7 +271,6 @@
       border: none;
     }
 
-    /* Nome Gabrielle Santos com MAIS ROXO que Azul em intensidade média */
     .hero-full h1 {
       font-size: clamp(2.3rem, 4.8vw, 3.6rem);
       font-weight: 800;
@@ -358,7 +356,6 @@
       transform: translateY(-2px);
     }
 
-    /* Animação de entrada ao rolar */
     .reveal-up {
       opacity: 0;
       transform: translateY(26px);
@@ -370,7 +367,6 @@
       transform: translateY(0);
     }
 
-    /* Efeito Spotlight que acompanha o cursor nos cards */
     .spotlight-card {
       position: relative;
       overflow: hidden;
@@ -397,7 +393,6 @@
       opacity: 1;
     }
 
-    /* Seções Gerais */
     .full-section {
       width: 100%;
       padding: 80px 40px;
@@ -601,7 +596,6 @@
       color: #ffffff;
     }
 
-    /* Botão padrão com mais Roxo que Azul */
     .ver-projeto-btn {
       display: inline-flex;
       align-items: center;
@@ -822,7 +816,7 @@
       gap: 9px;
     }
 
-    /* Contato (4 cards lado a lado: E-mail, WhatsApp, LinkedIn e Currículo) */
+    /* Contato */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -972,7 +966,7 @@
       transform: translateY(-3px);
     }
 
-    /* Toast de confirmação de download / cópia */
+    /* Toast */
     .download-toast {
       position: fixed;
       bottom: 24px;
@@ -1097,7 +1091,6 @@
       align-items: center;
     }
 
-    /* Fluxo visual em etapas no Modal 1 */
     .flow-steps-bar {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1140,7 +1133,6 @@
       color: var(--text-muted);
     }
 
-    /* Visualizador interativo embutido dentro do modal do Excel */
     .excel-embed-shell {
       background: #0b0916;
       border: 1px solid rgba(139, 92, 246, 0.30);
@@ -1285,7 +1277,6 @@
       font-weight: 600;
     }
 
-    /* Preview do E-mail enviado pelo Apps Script no Gmail */
     .gmail-preview-shell {
       background: #f8fafc;
       color: #1e293b;
@@ -1361,7 +1352,6 @@
       margin-top: 12px;
     }
 
-    /* Caixas internas e abas dos modais */
     .historia-box-modal {
       background-color: #0b0917;
       border: 1px solid rgba(139, 92, 246, 0.28);
@@ -1442,18 +1432,15 @@
   </style>
 </head>
 <body>
-  <!-- Barra de progresso de leitura no topo -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div id="scrollProgressBar" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- Fundo tecnológico e luzes ambientes com predominância de Roxo Médio -->
   <div class="bg-grid-pattern" aria-hidden="true"></div>
   <div class="ambient-orb orb-purple-main" aria-hidden="true"></div>
   <div class="ambient-orb orb-purple-right" aria-hidden="true"></div>
   <div class="ambient-orb orb-blue-accent" aria-hidden="true"></div>
 
-  <!-- Barra superior fixa no topo em UMA ÚNICA LINHA -->
   <div class="topbar">
     <div class="topbar-inner">
       <div class="term-window">
@@ -1553,7 +1540,7 @@
   </section>
   <hr class="section-sep-line" aria-hidden="true" />
 
-  <!-- 2. SKILLS & FERRAMENTAS -->
+  <!-- 2. SKILLS & FERRAMENTAS (Sem Power BI) -->
   <section id="skills" class="full-section reveal-up">
     <div class="section-center-head">
       <span class="eyebrow">STACK</span>
@@ -1564,8 +1551,7 @@
 
     <div class="skills-stack-wrap">
       <div class="skills-row">
-        <span class="skill-pill-tool">Power BI</span>
-        <span class="skill-pill-tool">Excel Avançado</span>
+        <span class="skill-pill-tool">Excel Avançado &amp; Macros VBA</span>
         <span class="skill-pill-tool">Google Apps Script</span>
         <span class="skill-pill-tool">PowerPoint</span>
         <span class="skill-pill-tool">Python</span>
@@ -1596,26 +1582,25 @@
   </section>
   <hr class="section-sep-line" aria-hidden="true" />
 
-  <!-- 3. PROJETOS (6 cards) -->
+  <!-- 3. PROJETOS (6 cards • Sem Power BI) -->
   <section id="projetos" class="full-section reveal-up">
     <div class="section-center-head">
       <span class="eyebrow">PROJETOS</span>
       <div class="section-divider"></div>
       <h2>Dashboards &amp; Análises</h2>
-      <p>Soluções construídas com Excel, Google Forms, Google Apps Script, Power BI, Python, HTML, Google Sites e organização ágil.</p>
+      <p>Soluções construídas com Excel, Macros VBA (.xlsm), Google Forms, Google Apps Script, Python, HTML, Google Sites e organização ágil.</p>
     </div>
 
-    <!-- Barra de filtro rápido por categoria -->
     <div class="projects-filter-bar" role="tablist" aria-label="Filtrar projetos por tecnologia">
       <button type="button" class="proj-filter-pill active" onclick="filtrarProjetos('todos', this)">Todos (6)</button>
       <button type="button" class="proj-filter-pill" onclick="filtrarProjetos('excel', this)">Excel &amp; VBA</button>
-      <button type="button" class="proj-filter-pill" onclick="filtrarProjetos('bi', this)">Dashboards &amp; BI</button>
+      <button type="button" class="proj-filter-pill" onclick="filtrarProjetos('bi', this)">Dashboards &amp; Indicadores</button>
       <button type="button" class="proj-filter-pill" onclick="filtrarProjetos('codigo', this)">Python &amp; Web</button>
       <button type="button" class="proj-filter-pill" onclick="filtrarProjetos('agil', this)">Ágil &amp; Educação</button>
     </div>
 
     <div class="grid-projects">
-      <!-- 1º CARD EXCEL: Dashboard_Executivo_Portifolio.xlsx -->
+      <!-- 1º CARD EXCEL -->
       <article class="project-card-ref spotlight-card tilt-card" data-cat="excel bi">
         <div class="project-thumb-box">
           <img src="thumb_dash_excel.jpg" alt="Dashboard de Excel — Google Forms, Apps Script e Gmail" />
@@ -1624,68 +1609,70 @@
         <div class="project-card-content">
           <div>
             <h3>Dashboard Executivo no Excel</h3>
-            <p class="project-card-desc">Coleta de cotações via Google Forms, consolidação em Dashboard no Excel (<code>Dashboard_Executivo_Portifolio.xlsx</code>) e disparo mensal automatizado no Gmail.</p>
+            <p class="project-card-desc">Coleta via <strong>Google Forms</strong>, consolidação no <strong>Excel</strong> (<code>Dashboard_Executivo_Portifolio.xlsx</code>) e envio mensal automático no <strong>Gmail</strong> via <strong>Google Apps Script</strong>.</p>
           </div>
           <div class="project-tags-row">
             <span class="project-mini-tag">Excel</span>
             <span class="project-mini-tag">Google Forms</span>
-            <span class="project-mini-tag">Google Script</span>
+            <span class="project-mini-tag">Google Apps Script</span>
             <span class="project-mini-tag">Gmail</span>
           </div>
           <div class="project-actions-row">
-            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p2')">Ver fluxo e dash →</button>
-            <button type="button" class="ver-projeto-btn secondary" onclick="baixarArquivo('excel_executivo')">Baixar .xlsx ↓</button>
+            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p2')">Ver estrutura →</button>
+            <a href="Dashboard_Executivo_Portifolio.xlsx" download="Dashboard_Executivo_Portifolio.xlsx" class="ver-projeto-btn secondary" onclick="mostrarToast('Baixando Dashboard_Executivo_Portifolio.xlsx...')">Baixar .xlsx ↓</a>
           </div>
         </div>
       </article>
 
-      <!-- 2º CARD EXCEL: Gestao_Fornecedores_Portifolio_Macros.xlsx -->
-      <article class="project-card-ref spotlight-card tilt-card" data-cat="excel">
-        <div class="project-thumb-box">
-          <img src="thumb_macro.jpg" alt="Gestão de Fornecedores com Macro do Excel" />
-          <span class="project-corner-badge">Gestão de Fornecedores • Macro</span>
-        </div>
-        <div class="project-card-content">
-          <div>
-            <h3>Gestão e Segmentação de Fornecedores</h3>
-            <p class="project-card-desc">Automação com Macro em VBA na planilha <code>Gestao_Fornecedores_Portifolio_Macros.xlsx</code> para organizar bases homologadas e gerar abas dinâmicas por categoria.</p>
-          </div>
-          <div class="project-tags-row">
-            <span class="project-mini-tag">Gestão de Fornecedores</span>
-            <span class="project-mini-tag">Macro / VBA</span>
-            <span class="project-mini-tag">Excel</span>
-          </div>
-          <div class="project-actions-row">
-            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p1')">Ver detalhes →</button>
-            <button type="button" class="ver-projeto-btn secondary" onclick="baixarArquivo('excel_fornecedores')">Baixar .xlsx ↓</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. Excel + Power BI -->
+      <!-- 2º CARD EXCEL: DASHBOARD DE GESTÃO DE CHAMADOS DE TI (.xlsm) -->
       <article class="project-card-ref spotlight-card tilt-card" data-cat="excel bi">
         <div class="project-thumb-box">
-          <img src="thumb_dash_vendas.jpg" alt="Dashboard de Vendas com Atualização via Excel" />
-          <span class="project-corner-badge">Excel + Power BI</span>
-          <span class="project-status-pill">Em atualização</span>
+          <img src="thumb_macro.jpg" alt="Dashboard de Gestão de Chamados de TI com Macro no Excel e SLA" />
+          <span class="project-corner-badge">Chamados de TI • Macro .xlsm</span>
         </div>
         <div class="project-card-content">
           <div>
-            <h3>Dashboard de Vendas</h3>
-            <p class="project-card-desc">Dashboard de Vendas com Atualização via Excel para acompanhar faturamento, metas e indicadores comerciais.</p>
+            <h3>Dashboard de Gestão de Chamados de TI</h3>
+            <p class="project-card-desc">Planilha habilitada para macro (<code>Dashboard_Gestao_Chamados_TI.xlsm</code>) com automação em <strong>VBA</strong> para consolidar tickets de TI, monitorar <strong>SLA</strong>, prioridades e tempos de atendimento.</p>
           </div>
           <div class="project-tags-row">
-            <span class="project-mini-tag">Power BI</span>
+            <span class="project-mini-tag">Chamados de TI</span>
+            <span class="project-mini-tag">Macro / VBA (.xlsm)</span>
+            <span class="project-mini-tag">Indicadores SLA</span>
             <span class="project-mini-tag">Excel</span>
-            <span class="project-mini-tag">Indicadores</span>
           </div>
           <div class="project-actions-row">
-            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p3')">Ver projeto →</button>
+            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p1')">Ver estrutura →</button>
+            <a href="Dashboard_Gestao_Chamados_TI.xlsm" download="Dashboard_Gestao_Chamados_TI.xlsm" class="ver-projeto-btn secondary" onclick="mostrarToast('Baixando Dashboard_Gestao_Chamados_TI.xlsm...')">Baixar .xlsm ↓</a>
           </div>
         </div>
       </article>
 
-      <!-- 4. HTML + Python (G1) -->
+      <!-- 3º CARD: DASHBOARD EXECUTIVO DE VENDAS (APRESENTAÇÃO DE RESULTADOS) -->
+      <article class="project-card-ref spotlight-card tilt-card" data-cat="bi codigo">
+        <div class="project-thumb-box">
+          <img src="thumb_dash_vendas.jpg" alt="Dashboard Executivo de Vendas — Apresentação de Resultados" />
+          <span class="project-corner-badge">Board Review • Apresentação</span>
+          <span class="project-status-pill">Interativo</span>
+        </div>
+        <div class="project-card-content">
+          <div>
+            <h3>Dashboard Executivo de Vendas</h3>
+            <p class="project-card-desc">Apresentação executiva interativa de resultados comerciais (<code>dashboard_vendas_executivo.html</code>) com receita vs. meta, corrida regional animada, margem vs. desconto, canais e plano de ação.</p>
+          </div>
+          <div class="project-tags-row">
+            <span class="project-mini-tag">Apresentação Executiva</span>
+            <span class="project-mini-tag">Plotly / HTML</span>
+            <span class="project-mini-tag">Resultados Comerciais</span>
+          </div>
+          <div class="project-actions-row">
+            <a href="dashboard_vendas_executivo.html" target="_blank" rel="noopener noreferrer" class="ver-projeto-btn">Abrir apresentação →</a>
+            <button type="button" class="ver-projeto-btn secondary" onclick="abrirModal('p3')">Ver estrutura</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4º CARD: HTML + PYTHON (G1) -->
       <article class="project-card-ref spotlight-card tilt-card" data-cat="codigo bi">
         <div class="project-thumb-box">
           <img src="thumb_python_html.jpg" alt="Monitoramento de Notícias do G1 com HTML e Python" />
@@ -1694,20 +1681,20 @@
         <div class="project-card-content">
           <div>
             <h3>Monitoramento de Notícias — G1</h3>
-            <p class="project-card-desc">Coleta automática de manchetes do G1 via RSS com Python para gerar <code>dados_g1.js</code> e alimentar o dashboard em HTML por editoria, período e sentimento.</p>
+            <p class="project-card-desc">Script em <strong>Python</strong> que lê feeds RSS do G1, classifica categorias, palavras e tom dos títulos em <code>dados_g1.js</code> e exibe tudo em um painel <strong>HTML/JS</strong>.</p>
           </div>
           <div class="project-tags-row">
-            <span class="project-mini-tag">HTML</span>
+            <span class="project-mini-tag">HTML / JS</span>
             <span class="project-mini-tag">Python</span>
             <span class="project-mini-tag">RSS G1</span>
           </div>
           <div class="project-actions-row">
-            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p5')">Ver projeto →</button>
+            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p5')">Ver estrutura →</button>
           </div>
         </div>
       </article>
 
-      <!-- 5. Metodologia Ágil e Trello -->
+      <!-- 5º CARD: METODOLOGIA ÁGIL NO TRELLO -->
       <article class="project-card-ref spotlight-card tilt-card" data-cat="agil">
         <div class="project-thumb-box">
           <img src="thumb_trello.jpg" alt="Quadro Trello Rotina Ágil & Agenda Semanal em 5 etapas" />
@@ -1716,20 +1703,20 @@
         <div class="project-card-content">
           <div>
             <h3>Rotina Ágil &amp; Estudos no Trello</h3>
-            <p class="project-card-desc">Organização de prioridades, anotações, controles no Excel e práticas com IA aplicando Metodologia Ágil no Trello para estruturar a rotina semanal.</p>
+            <p class="project-card-desc">Organização semanal em ciclos ágeis no <strong>Trello</strong> (5 etapas), integrada a controles no <strong>Excel</strong>, anotações estruturadas e práticas com <strong>IA</strong>.</p>
           </div>
           <div class="project-tags-row">
             <span class="project-mini-tag">Metodologia Ágil</span>
             <span class="project-mini-tag">Trello</span>
-            <span class="project-mini-tag">Organização</span>
+            <span class="project-mini-tag">Excel &amp; IA</span>
           </div>
           <div class="project-actions-row">
-            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p6')">Ver projeto →</button>
+            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p6')">Ver estrutura →</button>
           </div>
         </div>
       </article>
 
-      <!-- 6. Portal Interativo de Inclusão Digital -->
+      <!-- 6º CARD: PORTAL INTERATIVO DE INCLUSÃO DIGITAL -->
       <article class="project-card-ref spotlight-card tilt-card" data-cat="codigo agil">
         <div class="project-thumb-box">
           <img src="thumb_google_sites.jpg" alt="Guia Interativo de Inclusão Digital no Google Sites" />
@@ -1738,7 +1725,7 @@
         <div class="project-card-content">
           <div>
             <h3>Guia Interativo de Inclusão Digital</h3>
-            <p class="project-card-desc">Portal educativo e interativo incorporado no Google Sites para ensinar Inteligência Artificial (Gemini, Copilot, ChatGPT) e o uso prático de aplicativos do cotidiano.</p>
+            <p class="project-card-desc">Aplicação web em <strong>HTML, CSS e JavaScript</strong> incorporada no <strong>Google Sites</strong> para ensinar Inteligência Artificial e uso prático de aplicativos do dia a dia.</p>
           </div>
           <div class="project-tags-row">
             <span class="project-mini-tag">Google Sites</span>
@@ -1746,7 +1733,7 @@
             <span class="project-mini-tag">Inclusão Digital</span>
           </div>
           <div class="project-actions-row">
-            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p7')">Ver projeto →</button>
+            <button type="button" class="ver-projeto-btn" onclick="abrirModal('p7')">Ver estrutura →</button>
           </div>
         </div>
       </article>
@@ -1754,7 +1741,7 @@
   </section>
   <hr class="section-sep-line" aria-hidden="true" />
 
-  <!-- 4. CONTATO (Inclui Meu Currículo ao lado do LinkedIn + Botão copiar e-mail) -->
+  <!-- 4. CONTATO -->
   <section id="contato" class="full-section reveal-up">
     <div class="section-center-head">
       <span class="eyebrow">CONTATO</span>
@@ -1807,7 +1794,7 @@
         <span class="contact-card-hint">Conectar no LinkedIn →</span>
       </a>
 
-      <div role="button" tabindex="0" onclick="baixarArquivo('curriculo_pdf')" onkeydown="if(event.key==='Enter')baixarArquivo('curriculo_pdf')" class="contact-card cv-highlight spotlight-card">
+      <a href="Currículo Gabrielle L. Santos.pdf" download="Currículo Gabrielle L. Santos.pdf" class="contact-card cv-highlight spotlight-card" onclick="mostrarToast('Baixando Currículo Gabrielle L. Santos.pdf...')">
         <div class="contact-card-top">
           <div class="contact-icon-badge" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1821,57 +1808,55 @@
         <span class="contact-card-label">Meu Currículo</span>
         <span class="contact-card-value">Currículo Gabrielle L. Santos.pdf</span>
         <span class="contact-card-hint">Baixar Currículo (.pdf) ↓</span>
-      </div>
+      </a>
     </div>
   </section>
   <hr class="section-sep-line" aria-hidden="true" />
 
   <footer></footer>
 
-  <!-- Botão flutuante Voltar ao Topo -->
   <button type="button" id="backToTopBtn" class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Voltar ao topo" title="Voltar ao topo">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="m18 15-6-6-6 6"/>
     </svg>
   </button>
 
-  <!-- Toast de feedback ao baixar arquivo ou copiar e-mail -->
   <div id="downloadToast" class="download-toast" role="status" aria-live="polite"></div>
 
-  <!-- MODAL 2 (1º CARD EXCEL): DASHBOARD EXECUTIVO NO EXCEL (Dashboard_Executivo_Portifolio.xlsx) -->
+  <!-- MODAL 1 (1º CARD EXCEL): DASHBOARD EXECUTIVO NO EXCEL -->
   <div id="p2" class="modal-bg" onclick="foraModal(event, 'p2')">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <span class="eyebrow">PROJETO 01 • EXCEL + GOOGLE FORMS + GOOGLE SCRIPT + GMAIL</span>
+          <span class="eyebrow">PROJETO 01 • GOOGLE FORMS + EXCEL + GOOGLE APPS SCRIPT + GMAIL</span>
           <h3>Dashboard Executivo no Excel</h3>
         </div>
         <button class="btn-close-m" onclick="fecharModal('p2')">✕ Fechar</button>
       </div>
       <p class="modal-detail-p">
-        Fluxo completo de ponta a ponta: os dados de cotações e contatos são captados pelo <strong style="color: #fff;">Google Forms</strong>, extraídos para estruturar a planilha <code>Dashboard_Executivo_Portifolio.xlsx</code> e disparados automaticamente via <strong style="color: #fff;">Google Apps Script</strong> com resumo em HTML no <strong style="color: #fff;">Gmail</strong>.
+        <strong>Como funciona e ferramentas utilizadas:</strong> os registros de contato e cotação entram pelo <strong style="color: #fff;">Google Forms</strong>, são consolidados na planilha <code>Dashboard_Executivo_Portifolio.xlsx</code> no <strong style="color: #fff;">Excel</strong> (com abas de base, resumo e gráficos de canal, assunto e status) e disparados mensalmente no <strong style="color: #fff;">Gmail</strong> via <strong style="color: #fff;">Google Apps Script</strong> com corpo em HTML e o arquivo <code>.xlsx</code> anexado.
       </p>
 
       <div class="flow-steps-bar">
         <div class="flow-step-chip">
-          <span class="flow-step-num">Etapa 01</span>
+          <span class="flow-step-num">Etapa 01 • Forms</span>
           <span class="flow-step-title">Google Forms</span>
-          <span class="flow-step-sub">Captação de cotações</span>
+          <span class="flow-step-sub">Coleta padronizada</span>
         </div>
         <div class="flow-step-chip">
-          <span class="flow-step-num">Etapa 02</span>
-          <span class="flow-step-title">Dashboard Excel</span>
-          <span class="flow-step-sub">KPIs, canais e status</span>
+          <span class="flow-step-num">Etapa 02 • Excel</span>
+          <span class="flow-step-title">Dashboard .xlsx</span>
+          <span class="flow-step-sub">Base, KPIs e gráficos</span>
         </div>
         <div class="flow-step-chip">
-          <span class="flow-step-num">Etapa 03</span>
+          <span class="flow-step-num">Etapa 03 • Script</span>
           <span class="flow-step-title">Google Apps Script</span>
-          <span class="flow-step-sub">Exportação .xlsx + HTML</span>
+          <span class="flow-step-sub">Monta tabela HTML + .xlsx</span>
         </div>
         <div class="flow-step-chip">
-          <span class="flow-step-num">Etapa 04</span>
-          <span class="flow-step-title">Envio no Gmail</span>
-          <span class="flow-step-sub">Relatório mensal anexo</span>
+          <span class="flow-step-num">Etapa 04 • Gmail</span>
+          <span class="flow-step-title">Disparo no Gmail</span>
+          <span class="flow-step-sub">Relatório mensal automático</span>
         </div>
       </div>
 
@@ -1957,7 +1942,7 @@
       <div id="xlViewScript" class="historia-box-modal" style="display:none; margin-top:8px;">
         <h4>Google Apps Script • Exportação do Excel e Disparo no Gmail</h4>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span style="font-size:0.8rem; color:#9e9bb8;">Lê a aba <code>Respostas_Forms</code>, gera a tabela HTML e anexa o arquivo <code>Dashboard_Executivo_Portifolio.xlsx</code>.</span>
+          <span style="font-size:0.8rem; color:#9e9bb8;">Lê a aba <code>Respostas_Forms</code>, monta a tabela HTML e anexa o arquivo <code>Dashboard_Executivo_Portifolio.xlsx</code>.</span>
           <button type="button" class="ver-projeto-btn" id="btnCopiarAppsScript" onclick="copiarCodigoAppsScript()">
             Copiar script
           </button>
@@ -2114,107 +2099,115 @@
         <a href="https://docs.google.com/forms/d/e/1FAIpQLScIwRQoA3l-53eyvAOhnYcK2tfdMlNBwUpXKwLMNJw-cRiejg/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="ver-projeto-btn">
           Abrir Google Forms →
         </a>
-        <button type="button" class="ver-projeto-btn secondary" onclick="baixarArquivo('excel_executivo')">
+        <a href="Dashboard_Executivo_Portifolio.xlsx" download="Dashboard_Executivo_Portifolio.xlsx" class="ver-projeto-btn secondary" onclick="mostrarToast('Baixando Dashboard_Executivo_Portifolio.xlsx...')">
           Baixar Dashboard_Executivo_Portifolio.xlsx ↓
-        </button>
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 1 (2º CARD EXCEL): GESTÃO E SEGMENTAÇÃO DE FORNECEDORES (Gestao_Fornecedores_Portifolio_Macros.xlsx) -->
+  <!-- MODAL 2 (2º CARD EXCEL): DASHBOARD DE GESTÃO DE CHAMADOS DE TI (.xlsm) -->
   <div id="p1" class="modal-bg" onclick="foraModal(event, 'p1')">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <span class="eyebrow">PROJETO 02 • GESTÃO DE FORNECEDORES • MACRO EM VBA</span>
-          <h3>Gestão e Segmentação de Fornecedores</h3>
+          <span class="eyebrow">PROJETO 02 • CHAMADOS DE TI • MACRO VBA (.XLSM) + SLA</span>
+          <h3>Dashboard de Gestão de Chamados de TI</h3>
         </div>
         <button class="btn-close-m" onclick="fecharModal('p1')">✕ Fechar</button>
       </div>
       <p class="modal-detail-p">
-        Automação com <strong style="color: #fff;">Macro em VBA</strong> na planilha <code>Gestao_Fornecedores_Portifolio_Macros.xlsx</code> para organizar bases homologadas, gerar abas dinâmicas por categoria e agilizar consultas operacionais.
+        <strong>Como funciona e ferramentas utilizadas:</strong> arquivo habilitado para macro (<code>Dashboard_Gestao_Chamados_TI.xlsm</code>) desenvolvido no <strong style="color: #fff;">Excel</strong> com base estruturada de chamados técnicos, automação em <strong style="color: #fff;">Macro (VBA)</strong>, 4 abas analíticas e 9 gráficos para controlar <strong style="color: #fff;">SLA, prioridades, filas de atendimento e tempo de resolução</strong>.
       </p>
 
       <div class="historia-box-modal">
-        <h4>O que a automação realiza na planilha</h4>
+        <h4>Estrutura do Painel e Ferramentas Utilizadas</h4>
         <ul class="etapas-lista-modal">
           <li>
-            <strong>Higienização e Padronização:</strong> valida cadastros, categorias de fornecimento, status de homologação e prazos contratuais automaticamente.
+            <strong>Base Estruturada de Chamados de TI:</strong> tabela organizada com ID do ticket, categoria operacional, prioridade, status, tempo de atendimento e indicador de cumprimento de SLA.
           </li>
           <li>
-            <strong>Segmentação Dinâmica por Categoria:</strong> cria e atualiza abas individuais por especialidade/categoria com um clique, eliminando filtros manuais repetitivos.
+            <strong>Automação via Macro (VBA):</strong> rotina embarcada no arquivo <code>.xlsm</code> para processar, atualizar e consolidar os indicadores dos chamados sem retrabalho manual.
           </li>
           <li>
-            <strong>Consulta Rápida Operacional:</strong> facilita o cruzamento de fornecedores ativos para cotações e auditorias internas.
+            <strong>Painel Visual de SLA e Volumetria:</strong> reúne 9 gráficos no Excel para acompanhar distribuição por categoria, criticidade, status e aderência aos prazos de SLA.
           </li>
         </ul>
       </div>
 
       <div class="modal-footer-actions">
-        <button type="button" class="ver-projeto-btn" onclick="baixarArquivo('excel_fornecedores')">
-          Baixar Planilha (Gestao_Fornecedores_Portifolio_Macros.xlsx) ↓
-        </button>
+        <a href="Dashboard_Gestao_Chamados_TI.xlsm" download="Dashboard_Gestao_Chamados_TI.xlsm" class="ver-projeto-btn" onclick="mostrarToast('Baixando Dashboard_Gestao_Chamados_TI.xlsm...')">
+          Baixar Dashboard_Gestao_Chamados_TI.xlsm ↓
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: DASHBOARD DE VENDAS -->
+  <!-- MODAL 3 (3º CARD): DASHBOARD EXECUTIVO DE VENDAS (APRESENTAÇÃO DE RESULTADOS) -->
   <div id="p3" class="modal-bg" onclick="foraModal(event, 'p3')">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <span class="eyebrow">PROJETO 03 • EXCEL + POWER BI • PRÉVIA INTERATIVA EM BREVE</span>
-          <h3>Dashboard de Vendas</h3>
+          <span class="eyebrow">PROJETO 03 • BOARD REVIEW • APRESENTAÇÃO EXECUTIVA DE RESULTADOS</span>
+          <h3>Dashboard Executivo de Vendas</h3>
         </div>
         <button class="btn-close-m" onclick="fecharModal('p3')">✕ Fechar</button>
       </div>
       <p class="modal-detail-p">
-        Dashboard de Vendas com Atualização via Excel para acompanhar faturamento, metas e indicadores comerciais de forma visual e rápida. <strong style="color: var(--purple-soft);">(A visualização interativa deste painel está sendo finalizada e será incorporada aqui em breve.)</strong>
+        <strong>Como funciona e ferramentas utilizadas:</strong> deck executivo interativo construído em <strong style="color: #fff;">HTML, CSS, JavaScript e Plotly</strong> (<code>dashboard_vendas_executivo.html</code>) em formato de apresentação em 5 slides com navegação por teclado e modo tela cheia para <strong style="color: #fff;">reuniões de resultados comerciais (Board Review 2026)</strong>.
       </p>
 
       <div class="excel-kpi-grid" style="margin: 16px 0;">
         <div class="excel-kpi-card">
-          <div class="excel-kpi-label">Faturamento vs. Meta</div>
-          <div class="excel-kpi-val" style="color: var(--purple-soft);">KPI Mensal</div>
+          <div class="excel-kpi-label">Receita Realizada</div>
+          <div class="excel-kpi-val" style="color: var(--purple-soft);">R$ 42,3M (208%)</div>
         </div>
         <div class="excel-kpi-card">
-          <div class="excel-kpi-label">Ticket Médio</div>
-          <div class="excel-kpi-val" style="color: var(--purple-mid);">Por Canal</div>
+          <div class="excel-kpi-label">Margem Bruta</div>
+          <div class="excel-kpi-val" style="color: var(--purple-mid);">70,3%</div>
         </div>
         <div class="excel-kpi-card">
-          <div class="excel-kpi-label">Conversão Comercial</div>
-          <div class="excel-kpi-val" style="color: var(--blue-soft);">Funil &amp; Região</div>
+          <div class="excel-kpi-label">Taxa de Conversão</div>
+          <div class="excel-kpi-val" style="color: var(--blue-soft);">74,0%</div>
         </div>
         <div class="excel-kpi-card">
-          <div class="excel-kpi-label">Atualização</div>
-          <div class="excel-kpi-val" style="color: #ddd6fe;">Excel → BI</div>
+          <div class="excel-kpi-label">Ciclo Médio</div>
+          <div class="excel-kpi-val" style="color: #ddd6fe;">40 dias</div>
         </div>
       </div>
 
       <div class="historia-box-modal">
-        <h4>Principais Indicadores Acompanhados</h4>
+        <h4>Roteiro da Apresentação (5 Slides Interativos)</h4>
         <ul class="etapas-lista-modal">
-          <li><strong>Faturamento vs. Meta:</strong> acompanhamento percentual por período, região e equipe comercial.</li>
-          <li><strong>Ticket Médio &amp; Conversão:</strong> análise de desempenho por linha de produto e sazonalidade.</li>
-          <li><strong>Integração Excel → Power BI:</strong> base estruturada para atualização rápida e segura sem retrabalho manual.</li>
+          <li><strong>Slide 01 • Visão Geral &amp; Receita:</strong> KPIs executivos e gráfico comparativo mensal de receita realizada vs. meta (Jan–Nov).</li>
+          <li><strong>Slide 02 • Corrida Animada por Região:</strong> evolução acumulada animada (Play/Pause) entre Sudeste, Sul, Nordeste, Centro-Oeste e Norte.</li>
+          <li><strong>Slide 03 • Margem &amp; Descontos:</strong> análise comparativa de margem real vs. desconto médio por linha de produto frente à meta de 72%.</li>
+          <li><strong>Slide 04 • Canais &amp; Velocidade:</strong> receita líquida e ciclo médio de fechamento por canal (Outbound, Inbound, Parceiros e Upsell).</li>
+          <li><strong>Slide 05 • Celebrar, Atenção &amp; Melhoria:</strong> síntese executiva com conquistas, riscos de margem/spillover e plano de ação comercial.</li>
         </ul>
+      </div>
+
+      <div class="modal-footer-actions">
+        <a href="dashboard_vendas_executivo.html" target="_blank" rel="noopener noreferrer" class="ver-projeto-btn">
+          Abrir Apresentação em Tela Cheia →
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 5: MONITORAMENTO DE NOTÍCIAS — G1 (HTML + PYTHON) -->
+  <!-- MODAL 5 (4º CARD): MONITORAMENTO DE NOTÍCIAS — G1 (PYTHON + HTML) -->
   <div id="p5" class="modal-bg" onclick="foraModal(event, 'p5')">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <span class="eyebrow">PROJETO 04 • HTML + PYTHON • G1 RSS</span>
+          <span class="eyebrow">PROJETO 04 • PYTHON (FEEDPARSER) + JSON/JS + HTML/CSS/JS</span>
           <h3>Monitoramento de Notícias — G1</h3>
         </div>
         <button class="btn-close-m" onclick="fecharModal('p5')">✕ Fechar</button>
       </div>
 
       <p class="modal-detail-p">
-        Automação em <strong style="color: #fff;">Python</strong> que lê os feeds RSS do <strong style="color: #fff;">G1</strong>, classifica categorias, palavras em destaque e sentimento dos títulos, salva o resultado em <code>dados_g1.js</code> e alimenta a visualização em <strong style="color: #fff;">HTML</strong> (<code>index_G1.html</code>).
+        <strong>Como funciona e ferramentas utilizadas:</strong> um script em <strong style="color: #fff;">Python</strong> (com <code>feedparser</code>, <code>datetime</code>, <code>collections.Counter</code> e <code>re</code>) lê os feeds RSS de 8 editorias do G1, filtra as últimas 24h, identifica palavra em destaque e classifica o tom dos títulos (Positivo, Neutro ou Negativo), gravando <code>dados_g1.js</code> para ser lido por um painel interativo em <strong style="color: #fff;">HTML, CSS e JavaScript</strong>.
       </p>
 
       <div class="g1-modal-tabs">
@@ -2460,38 +2453,38 @@ if __name__ == "__main__":
     </div>
   </div>
 
-  <!-- MODAL 6: METODOLOGIA ÁGIL NO TRELLO -->
+  <!-- MODAL 6 (5º CARD): METODOLOGIA ÁGIL NO TRELLO -->
   <div id="p6" class="modal-bg" onclick="foraModal(event, 'p6')">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <span class="eyebrow">PROJETO 05 • METODOLOGIA ÁGIL • TRELLO</span>
+          <span class="eyebrow">PROJETO 05 • TRELLO + METODOLOGIA ÁGIL + EXCEL + IA</span>
           <h3>Rotina Ágil &amp; Estudos no Trello</h3>
         </div>
         <button class="btn-close-m" onclick="fecharModal('p6')">✕ Fechar</button>
       </div>
 
       <p class="modal-detail-p">
-        Aplicando a <strong style="color: #fff;">metodologia ágil</strong> no quadro do Trello para dividir o ritmo de tarefas e estudos em ciclos curtos e visíveis, priorizando o que vinha primeiro, acompanhando o progresso de perto e mantendo anotações, controles no Excel e práticas com IA em ordem.
+        <strong>Como funciona e ferramentas utilizadas:</strong> organização de tarefas e estudos no <strong style="color: #fff;">Trello</strong> aplicando <strong style="color: #fff;">metodologia ágil</strong> em ciclos curtos (5 etapas), combinada com controles e anotações no <strong style="color: #fff;">Excel</strong> e uso prático de <strong style="color: #fff;">Inteligência Artificial</strong> para estruturar e revisar entregas.
       </p>
 
       <div class="historia-box-modal">
-        <h4>Metodologia Ágil na Prática (5 etapas no Trello)</h4>
+        <h4>Estrutura em 5 Etapas no Quadro Trello</h4>
         <ul class="etapas-lista-modal">
           <li>
-            <strong>L1 • Idéia &amp; Escopo:</strong> levantamento dos tópicos de cada etapa, registro de anotações iniciais e definição de prioridades para organizar o ritmo semanal sem sobrecarga.
+            <strong>L1 • Ideia &amp; Escopo:</strong> definição de prioridades, tópicos da semana e anotações iniciais no Trello.
           </li>
           <li>
-            <strong>L2 • Desenho &amp; Protótipo:</strong> estruturação do modelo de anotações e criação de controles e rascunhos no Excel para acompanhar o avanço dos temas e das práticas.
+            <strong>L2 • Desenho &amp; Protótipo:</strong> montagem de rascunhos, estrutura de anotações e planilhas de controle no Excel.
           </li>
           <li>
-            <strong>L3 • Desenvolvimento:</strong> execução das tarefas em ciclos curtos — aplicando fórmulas e controles no Excel, testando assistentes de IA no dia a dia e refinando prompts na prática.
+            <strong>L3 • Desenvolvimento:</strong> execução prática das atividades, fórmulas/controles no Excel e testes de prompts com IA.
           </li>
           <li>
-            <strong>L4 • Testes &amp; Ajustes:</strong> ciclos rápidos de revisão nos prompts, nas respostas de IA e nas planilhas, ajustando detalhes no próprio fluxo sempre que algo precisava melhorar.
+            <strong>L4 • Testes &amp; Ajustes:</strong> revisão de resultados, ajustes de prompts e refinamento das planilhas em ciclos rápidos.
           </li>
           <li>
-            <strong>L5 • Validação &amp; Entrega:</strong> entrega das atividades relacionadas ao tema e fechamento do ciclo para consolidar os resultados.
+            <strong>L5 • Validação &amp; Entrega:</strong> conferência final e fechamento do ciclo semanal.
           </li>
         </ul>
       </div>
@@ -2504,35 +2497,35 @@ if __name__ == "__main__":
     </div>
   </div>
 
-  <!-- MODAL 7: GUIA INTERATIVO DE INCLUSÃO DIGITAL -->
+  <!-- MODAL 7 (6º CARD): GUIA INTERATIVO DE INCLUSÃO DIGITAL -->
   <div id="p7" class="modal-bg" onclick="foraModal(event, 'p7')">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <span class="eyebrow">PROJETO 06 • GOOGLE SITES • HTML INTERATIVO</span>
+          <span class="eyebrow">PROJETO 06 • HTML + CSS + JAVASCRIPT + GOOGLE SITES</span>
           <h3>Guia Interativo de Inclusão Digital</h3>
         </div>
         <button class="btn-close-m" onclick="fecharModal('p7')">✕ Fechar</button>
       </div>
 
       <p class="modal-detail-p">
-        Projeto educacional desenvolvido em <strong style="color: #fff;">HTML, CSS e JavaScript</strong> e incorporado no <strong style="color: #fff;">Google Sites</strong> com foco em democratizar o acesso à tecnologia, explicando de forma visual e intuitiva desde os conceitos básicos até o uso prático de Inteligência Artificial e aplicativos essenciais no dia a dia.
+        <strong>Como funciona e ferramentas utilizadas:</strong> página interativa criada em <strong style="color: #fff;">HTML, CSS e JavaScript</strong> e incorporada ao <strong style="color: #fff;">Google Sites</strong> para facilitar o aprendizado digital por meio de componentes visuais (abas, carrossel, <em>flip cards</em>, simulador de telas lado a lado e acordeão de dúvidas).
       </p>
 
       <div class="historia-box-modal">
-        <h4>O que foi construído na experiência interativa</h4>
+        <h4>Módulos e Recursos Interativos</h4>
         <ul class="etapas-lista-modal">
           <li>
-            <strong>Evolução da Tecnologia:</strong> linha do tempo visual explicando o que é tecnologia e como ela evoluiu até os smartphones e assistentes virtuais.
+            <strong>Evolução da Tecnologia:</strong> linha do tempo explicando o conceito de tecnologia até os smartphones e assistentes digitais.
           </li>
           <li>
-            <strong>Inteligência Artificial na Prática:</strong> comparativo direto entre <strong>Google Gemini, Microsoft Copilot e ChatGPT</strong>, acompanhado de carrossel automático mostrando como estruturar perguntas.
+            <strong>Inteligência Artificial na Prática:</strong> comparativo entre <strong>Google Gemini, Microsoft Copilot e ChatGPT</strong> e carrossel com exemplos de como formular perguntas.
           </li>
           <li>
-            <strong>Simulador Visual de Aplicativos (Prints Lado a Lado):</strong> guias interativos para <strong>99, Uber, iFood, Daki, Assaí e Atacadão</strong>, exibindo duas telas simuladas lado a lado — desde solicitar a corrida/compra ou ativar descontos pelo CPF até preencher os dados do cartão.
+            <strong>Simulador de Aplicativos (Telas Lado a Lado):</strong> guias visuais passo a passo para <strong>99, Uber, iFood, Daki, Assaí e Atacadão</strong>.
           </li>
           <li>
-            <strong>Componentes Interativos:</strong> abas dinâmicas por aplicativo, cartões giratórios (<em>flip cards</em>) de resumo e perguntas frequentes expansíveis (acordeão).
+            <strong>Componentes Interativos:</strong> abas por aplicativo, cartões giratórios (<em>flip cards</em>) e perguntas frequentes expansíveis.
           </li>
         </ul>
       </div>
@@ -2567,7 +2560,6 @@ if __name__ == "__main__":
       }
     });
 
-    /* ================= BARRA DE PROGRESSO & VOLTAR AO TOPO ================= */
     function atualizarScrollUI() {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -2585,7 +2577,6 @@ if __name__ == "__main__":
 
     window.addEventListener('scroll', atualizarScrollUI, { passive: true });
 
-    /* ================= SPOTLIGHT & TILT 3D SUTIL NOS CARDS ================= */
     function initCardEffects() {
       document.querySelectorAll('.spotlight-card').forEach(card => {
         card.addEventListener('mousemove', (e) => {
@@ -2612,7 +2603,6 @@ if __name__ == "__main__":
       });
     }
 
-    /* ================= COPIAR E-MAIL ================= */
     function copiarEmail(e) {
       e.stopPropagation();
       const email = 'santosgabrielle115@gmail.com';
@@ -2625,7 +2615,6 @@ if __name__ == "__main__":
       });
     }
 
-    /* ================= DOWNLOAD GARANTIDO PARA EXCEL E CURRÍCULO ================= */
     function mostrarToast(mensagem) {
       const toast = document.getElementById('downloadToast');
       if (!toast) return;
@@ -2637,155 +2626,6 @@ if __name__ == "__main__":
       }, 3200);
     }
 
-    function dispararDownloadBlob(blob, nomeArquivo) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = nomeArquivo;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }
-
-    function gerarArquivoExcelHTML(titulo, colunas, linhas) {
-      const thead = '<tr>' + colunas.map(c => `<th style="background:#1e293b;color:#ffffff;font-weight:bold;padding:8px;border:1px solid #94a3b8;">${c}</th>`).join('') + '</tr>';
-      const tbody = linhas.map(row =>
-        '<tr>' + row.map(cell => `<td style="padding:7px;border:1px solid #cbd5e1;">${cell}</td>`).join('') + '</tr>'
-      ).join('');
-
-      const htmlXls = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-        <head><meta charset="UTF-8"></head>
-        <body>
-          <h3>${titulo}</h3>
-          <table border="1">${thead}${tbody}</table>
-        </body>
-        </html>
-      `;
-      return new Blob(['\ufeff' + htmlXls], { type: 'application/vnd.ms-excel;charset=utf-8' });
-    }
-
-    function gerarCurriculoPDFBlob() {
-      const linhasTexto = [
-        'GABRIELLE LEITAO DOS SANTOS',
-        'Analise de Dados e Otimizacao de Processos',
-        'E-mail: santosgabrielle115@gmail.com | Tel/WhatsApp: (11) 91487-2821',
-        'LinkedIn: linkedin.com/in/gabrielle-santos-8115b2292',
-        '-----------------------------------------------------------------------',
-        'RESUMO PROFISSIONAL',
-        'Profissional focada em Analise de Dados, Automacao de Rotinas e Otimizacao',
-        'de Processos, transformando dados operacionais em indicadores claros para',
-        'apoiar decisoes estrategicas.',
-        '',
-        'PRINCIPAIS FERRAMENTAS & TECNOLOGIAS',
-        '- Analise e BI: Excel Avancado (Macros/VBA), Power BI, Qlik',
-        '- Automacao & Codigo: Python, Google Apps Script, Power Automate, HTML/CSS/JS',
-        '- Sistemas & Gestao: SAP Ariba, TOTVS (Protheus, RM, Fluig), Onit, DocuSign',
-        '- Metodologias Ageis: Kanban, Scrum, Trello, Google Workspace (Sites/Forms)',
-        '',
-        'PROJETOS EM DESTAQUE',
-        '1. Dashboard Executivo no Excel: Integracao Google Forms + Apps Script + Gmail.',
-        '2. Gestao e Segmentacao de Fornecedores: Automacao VBA com abas dinamicas.',
-        '3. Dashboard de Vendas: Indicadores comerciais integrados Excel + Power BI.',
-        '4. Monitoramento de Noticias G1: Coleta RSS em Python e dashboard em HTML.',
-        '5. Rotina Agil no Trello & Guia Interativo de Inclusao Digital (Google Sites).'
-      ];
-
-      const escPdf = (s) => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-      let stream = 'BT\n/F1 14 Tf\n50 780 Td\n';
-      linhasTexto.forEach((linha, idx) => {
-        if (idx === 1) stream += '/F1 10 Tf\n0 -20 Td\n';
-        else if (idx > 1) stream += '0 -16 Td\n';
-        stream += `(${escPdf(linha)}) Tj\n`;
-      });
-      stream += 'ET';
-
-      const objects = [];
-      objects.push('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj');
-      objects.push('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj');
-      objects.push('3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj');
-      objects.push(`4 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`);
-      objects.push('5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj');
-
-      let pdf = '%PDF-1.4\n';
-      const offsets = [0];
-      objects.forEach(obj => {
-        offsets.push(pdf.length);
-        pdf += obj + '\n';
-      });
-      const xrefPos = pdf.length;
-      pdf += `xref\n0 ${objects.length + 1}\n`;
-      pdf += '0000000000 65535 f \n';
-      for (let i = 1; i < offsets.length; i++) {
-        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
-      }
-      pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
-
-      return new Blob([pdf], { type: 'application/pdf' });
-    }
-
-    async function baixarArquivo(tipo) {
-      const mapaArquivos = {
-        excel_executivo: {
-          arquivoFisico: 'Dashboard_Executivo_Portifolio.xlsx',
-          nomeSaida: 'Dashboard_Executivo_Portifolio.xlsx',
-          gerarFallback: () => gerarArquivoExcelHTML(
-            'Dashboard Executivo — Respostas Forms (Gabrielle Santos)',
-            ['Data', 'Solicitante', 'Canal de Captação', 'Assunto', 'Status'],
-            xlFormsData.map(r => [r.data, r.nome, r.canal, r.assunto, r.status])
-          )
-        },
-        excel_fornecedores: {
-          arquivoFisico: 'Gestao_Fornecedores_Portifolio_Macros.xlsx',
-          nomeSaida: 'Gestao_Fornecedores_Portifolio_Macros.xlsx',
-          gerarFallback: () => gerarArquivoExcelHTML(
-            'Gestão e Segmentação de Fornecedores — Base Homologada (Gabrielle Santos)',
-            ['Código', 'Fornecedor', 'Categoria', 'Status Homologação', 'Prazo SLA'],
-            [
-              ['FOR-001', 'Alpha Tech Soluções Ltda', 'Tecnologia & Cloud', 'Homologado', '24h'],
-              ['FOR-002', 'Logística Brasil Express', 'Transporte & Frete', 'Homologado', '48h'],
-              ['FOR-003', 'Prime Suprimentos Corporativos', 'Materiais & Escritório', 'Homologado', '24h'],
-              ['FOR-004', 'DataFlow Consultoria BI', 'Dados & Automação', 'Homologado', '12h'],
-              ['FOR-005', 'Engenharia & Manutenção SP', 'Facilities', 'Em Renovação', '72h'],
-              ['FOR-006', 'Nexus Segurança Digital', 'Cibersegurança', 'Homologado', '24h']
-            ]
-          )
-        },
-        curriculo_pdf: {
-          arquivoFisico: 'Currículo Gabrielle L. Santos.pdf',
-          nomeSaida: 'Currículo Gabrielle L. Santos.pdf',
-          gerarFallback: () => null
-        }
-      };
-
-      const item = mapaArquivos[tipo];
-      if (!item) return;
-
-      if (window.location.protocol !== 'file:') {
-        try {
-          const resp = await fetch(item.arquivoFisico, { method: 'HEAD' });
-          if (resp.ok) {
-            const a = document.createElement('a');
-            a.href = item.arquivoFisico;
-            a.download = item.nomeSaida;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            mostrarToast(`Baixando ${item.nomeSaida}...`);
-            return;
-          }
-        } catch (e) {
-          // Segue para geração automática via Blob
-        }
-      }
-
-      const blob = item.gerarFallback();
-      dispararDownloadBlob(blob, item.nomeSaida);
-      mostrarToast(`Download iniciado: ${item.nomeSaida}`);
-    }
-
-    /* ================= FILTRO DE PROJETOS ================= */
     function filtrarProjetos(categoria, btnEl) {
       document.querySelectorAll('.proj-filter-pill').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
@@ -2800,7 +2640,6 @@ if __name__ == "__main__":
       });
     }
 
-    /* ================= REVEAL AO ROLAR ================= */
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -2809,7 +2648,6 @@ if __name__ == "__main__":
       });
     }, { threshold: 0.12 });
 
-    /* ================= CONTROLE DE ABAS DO MODAL 2 (1º CARD EXCEL) ================= */
     function alternarAbaXl(aba) {
       const dashEl = document.getElementById('xlViewDash');
       const scriptEl = document.getElementById('xlViewScript');
@@ -2838,7 +2676,6 @@ if __name__ == "__main__":
       });
     }
 
-    /* ================= CONTROLE DE ABAS DO MODAL 5 (G1) ================= */
     function alternarAbaG1(aba) {
       const dashEl = document.getElementById('g1ViewDash');
       const codeEl = document.getElementById('g1ViewCode');
@@ -2868,7 +2705,6 @@ if __name__ == "__main__":
       });
     }
 
-    /* ================= PREVIEW DO DASHBOARD G1 (MODAL 5) ================= */
     const g1SampleData = {
       manchetes: [
         { editoria: "Economia", titulo: "Mercado projeta crescimento do PIB e alta nos investimentos em tecnologia", horario: "14:15", horasAtras: 1, tom: "Positivo", link: "https://g1.globo.com/economia/" },
@@ -2988,7 +2824,6 @@ if __name__ == "__main__":
       `).join('');
     }
 
-    /* ================= DADOS DO EXCEL (RESPOSTAS_FORMS • MODAL 2) ================= */
     const xlFormsData = [
       {"data": "2026-11-03", "nome": "Mariana Costa", "canal": "Pesquisa Google", "assunto": "Orçamento Comercial", "status": "Respondido"},
       {"data": "2026-11-03", "nome": "Thiago Pereira", "canal": "Instagram", "assunto": "Demonstração", "status": "Respondido"},
@@ -3097,7 +2932,6 @@ if __name__ == "__main__":
       }).join('');
     }
 
-    /* ================= TERMINAL ANIMADO EM UMA ÚNICA LINHA ================= */
     const termPhrases = [
       'Bem-vindo ao meu portfólio!',
       'Explore meus dashboards, automações e soluções em dados',
